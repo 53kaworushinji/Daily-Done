@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Done - 记录每天的完成事项</title>
+    <link rel="stylesheet" href="daily-done.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Today's Done List</h1>
+            <p id="current-date" class="date"></p>
+            
+            <!-- 导航栏 -->
+            <nav class="navigation">
+                <button id="today-view-btn" class="nav-btn active">今日记录</button>
+                <button id="history-view-btn" class="nav-btn">历史日历</button>
+                <!-- 主题颜色选择器按钮 -->
+                <button id="theme-selector-btn" class="theme-selector-btn">🎨</button>
+            </nav>
+            
+            <!-- 主题颜色选择面板 -->
+            <div id="theme-panel" class="theme-panel hidden">
+                <h3>选择主题颜色</h3>
+                <div class="color-palette">
+                    <div class="color-option" data-color="#4caf50" style="background-color: #4caf50;"></div>
+                    <div class="color-option" data-color="#FFD1DC" style="background-color: #FFD1DC;"></div>
+                    <div class="color-option" data-color="#B4F8C8" style="background-color: #B4F8C8;"></div>
+                    <div class="color-option" data-color="#FBE7B2" style="background-color: #FBE7B2;"></div>
+                    <div class="color-option" data-color="#A0E7E5" style="background-color: #A0E7E5;"></div>
+                    <div class="color-option" data-color="#D4BBFC" style="background-color: #D4BBFC;"></div>
+                </div>
+                
+                <!-- 颜色选择器和16进制颜色输入 -->
+                <div class="custom-color-section">
+                    <label for="color-picker">选择自定义颜色:</label>
+                    <input type="color" id="color-picker" value="#4caf50">
+                    <div class="hex-input-container">
+                        <label for="hex-input">或输入16进制颜色代码:</label>
+                        <input type="text" id="hex-input" placeholder="#4caf50" maxlength="7">
+                        <button id="apply-hex-btn">应用</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 今日记录视图 -->
+        <div id="today-view" class="view">
+            <div class="input-section">
+                <input type="text" id="task-input" placeholder="输入你今天完成的事情..." />
+                <button id="add-btn">添加</button>
+            </div>
+
+            <div class="tasks-section">
+                <ul id="task-list" class="task-list"></ul>
+                <p id="encouragement-message" class="encouragement"></p>
+            </div>
+        </div>
+
+        <!-- 历史日历视图 -->
+        <div id="history-view" class="view hidden">
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <button id="prev-month-btn" class="nav-arrow">‹</button>
+                    <h2 id="calendar-title"></h2>
+                    <button id="next-month-btn" class="nav-arrow">›</button>
+                </div>
+                <table id="calendar" class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>日</th>
+                            <th>一</th>
+                            <th>二</th>
+                            <th>三</th>
+                            <th>四</th>
+                            <th>五</th>
+                            <th>六</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendar-body">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="history-tasks-section">
+                <h3 id="selected-date-title"></h3>
+                <ul id="history-task-list" class="task-list"></ul>
+                <p id="history-encouragement-message" class="encouragement"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="daily-done.js"></script>
+</body>
+</html>

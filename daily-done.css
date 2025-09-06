@@ -1,0 +1,545 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    position: relative;
+}
+
+.header h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.date {
+    color: #7f8c8d;
+    font-size: 1rem;
+}
+
+/* 导航栏样式 */
+.navigation {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+}
+
+.nav-btn {
+    background-color: #e9ecef;
+    color: #495057;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.nav-btn:hover {
+    background-color: #dee2e6;
+}
+
+.nav-btn.active {
+    background-color: var(--theme-color, #4caf50);
+    color: white;
+}
+
+/* 主题选择器按钮样式 */
+.theme-selector-btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.theme-selector-btn:hover {
+    background-color: #e9ecef;
+}
+
+/* 主题选择面板样式 */
+.theme-panel {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    z-index: 100;
+    width: 250px;
+    margin-top: 10px;
+}
+
+.theme-panel.hidden {
+    display: none;
+}
+
+.theme-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.color-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.color-option {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.color-option:hover,
+.color-option.active {
+    transform: scale(1.1);
+    border-color: #333;
+}
+
+/* 自定义颜色选择器样式 */
+.custom-color-section {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.custom-color-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+#color-picker {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.hex-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hex-input-container label {
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+#hex-input {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+#apply-hex-btn {
+    background-color: var(--theme-color, #4caf50);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.3s;
+    margin-top: 5px;
+    align-self: flex-end;
+}
+
+#apply-hex-btn:hover {
+    background-color: var(--theme-color-dark, #45a049);
+}
+
+/* 输入区域样式 */
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#task-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+#task-input:focus {
+    outline: none;
+    border-color: var(--theme-color, #4caf50);
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+#add-btn {
+    background-color: var(--theme-color, #4caf50);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+#add-btn:hover {
+    background-color: var(--theme-color-dark, #45a049);
+}
+
+/* 任务列表样式 */
+.tasks-section, .history-tasks-section {
+    margin-bottom: 30px;
+}
+
+.task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-checkbox {
+    margin-right: 15px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--theme-color, #4caf50);
+    cursor: pointer;
+}
+
+.task-text {
+    flex: 1;
+    font-size: 1rem;
+    word-break: break-word;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+/* 鼓励语样式 */
+.encouragement {
+    text-align: center;
+    color: #7f8c8d;
+    font-style: italic;
+    padding: 30px 20px;
+    display: none;
+}
+
+/* 重置按钮样式 */
+.reset-section {
+    text-align: center;
+}
+
+#reset-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+#reset-btn:hover {
+    background-color: #c0392b;
+}
+
+/* 日历样式 */
+.calendar-section {
+    margin-bottom: 30px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.5rem;
+}
+
+.nav-arrow {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #495057;
+    padding: 5px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.nav-arrow:hover {
+    background-color: #e9ecef;
+}
+
+.calendar-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.calendar-table th {
+    background-color: #f8f9fa;
+    padding: 10px;
+    text-align: center;
+    font-weight: 600;
+    color: #495057;
+}
+
+.calendar-table td {
+    height: 60px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid #dee2e6;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+}
+
+.calendar-table td:hover {
+    background-color: #e9ecef;
+}
+
+.calendar-table td.other-month {
+    color: #adb5bd;
+    background-color: #f8f9fa;
+}
+
+.calendar-table td.today {
+    background-color: #e8f5e9;
+    font-weight: bold;
+}
+
+.calendar-table td.has-tasks::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    background-color: var(--theme-color, #4caf50);
+    border-radius: 50%;
+}
+
+.calendar-table td.selected {
+    background-color: var(--theme-color, #4caf50);
+    color: white;
+}
+
+.calendar-table td.selected.has-tasks::after {
+    background-color: white;
+}
+
+/* 数字徽标样式 */
+.date-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    background-color: var(--theme-color, #4caf50);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+/* 视图切换样式 */
+.view {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.view.hidden {
+    display: none;
+}
+
+.history-tasks-section h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+        margin: 10px;
+    }
+    
+    .input-section {
+        flex-direction: column;
+    }
+    
+    #add-btn {
+        padding: 12px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .task-item {
+        padding: 10px 12px;
+    }
+    
+    .navigation {
+        gap: 5px;
+    }
+    
+    .nav-btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .theme-selector-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+    
+    .calendar-table td {
+        height: 50px;
+        font-size: 0.9rem;
+    }
+    
+    .theme-panel {
+        width: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .date {
+        font-size: 0.9rem;
+    }
+    
+    #task-input {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+    
+    #add-btn, #reset-btn {
+        padding: 10px 15px;
+        font-size: 0.95rem;
+    }
+    
+    .task-text {
+        font-size: 0.95rem;
+    }
+    
+    .calendar-header h2 {
+        font-size: 1.2rem;
+    }
+    
+    .calendar-table td {
+        height: 40px;
+        font-size: 0.8rem;
+    }
+    
+    .history-tasks-section h3 {
+        font-size: 1.1rem;
+    }
+    
+    .theme-panel {
+        right: -20px;
+        width: 200px;
+    }
+}
